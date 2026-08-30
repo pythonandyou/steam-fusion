@@ -1,15 +1,26 @@
 # Environment secrets - NEVER COMMIT
 .env
 *.env.local
+.env.pre-runtime-roles-*.bak
+.env.before-*
 
 # Database files - contains user data
-db/
+db/*
+!db/migrations/
+!db/migrations/*.sql
 *.json
 !package*.json
+
+# Encrypted database backups - still sensitive production data
+backups/
+*.pgdump.enc
 
 # Logs
 *.log
 npm-debug.log*
+
+# Deployment runtime state
+.deploy-production.lock
 
 # Dependencies
 node_modules/

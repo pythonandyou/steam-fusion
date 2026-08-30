@@ -1,0 +1,108 @@
+/* CAPTAiNFiN admin card density system ---------------------------------
+   Shared configuration grids must not fight their component-specific layout
+   owners. Generic settings/server cards keep this density layer; planControlGrid
+   is owned by admin-plan-control-room.css so plan editors cannot regress into
+   a 3-up mosaic. */
+
+:root{
+  --admin-card-gap:10px;
+}
+
+.adminCardDensityGrid,
+.settings-grid,
+.serverGrid{
+  display:grid!important;
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  gap:var(--admin-card-gap)!important;
+  align-items:start!important;
+  grid-auto-flow:row dense;
+}
+
+.adminCardDensity--3,
+[data-card-density="3"]{grid-column:span 2!important}
+.adminCardDensity--2,
+[data-card-density="2"]{grid-column:span 3!important}
+.adminCardDensity--1,
+[data-card-density="1"]{grid-column:1/-1!important}
+
+.settings-grid>*{grid-column:span 2;min-width:0;align-self:start}
+.settings-grid>:only-child{grid-column:1/-1}
+.settings-grid:has(>:nth-child(2):last-child)>*{grid-column:span 3}
+.settings-grid:has(>:nth-child(4):last-child)>*{grid-column:span 3}
+.settings-grid>:has(.dataTable,.tableWrap,.booleanMatrix,.capabilityLibraryGrid){grid-column:1/-1!important}
+.settings-grid>[data-card-density="3"]{grid-column:span 2!important}
+.settings-grid>[data-card-density="2"]{grid-column:span 3!important}
+.settings-grid>[data-card-density="1"]{grid-column:1/-1!important}
+.settings-card{align-self:start;min-width:0}
+
+.serverGrid>*{grid-column:span 2;min-width:0;align-self:start}
+.serverGrid>:only-child{grid-column:1/-1}
+.serverGrid:has(>:nth-child(2):last-child)>*{grid-column:span 3}
+.serverGrid:has(>:nth-child(4):last-child)>*{grid-column:span 3}
+.serverGrid>[data-card-density="3"]{grid-column:span 2!important}
+.serverGrid>[data-card-density="2"]{grid-column:span 3!important}
+.serverGrid>[data-card-density="1"]{grid-column:1/-1!important}
+
+.notificationIdentityGrid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:start!important;
+}
+
+/* planControlGrid deliberately has no column/span rules here. Its complete
+   one-column / max-two-column contract lives in admin-plan-control-room.css. */
+.planConfigCard,
+.settings-card,
+.serverCard,
+.stremioCard{height:auto;align-self:start}
+
+.stremioPlanGrid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:var(--admin-card-gap)!important;
+  align-items:start!important;
+}
+.stremioPlanGrid>.stremioCard{align-self:start!important;height:auto!important}
+.requestPlanCard.stremioCard,
+.stremioSourcesCard{align-self:start}
+
+.capabilityControlGrid,
+.analyticsGrid{align-items:start!important}
+
+.settings-card>.card-header{min-height:44px!important;padding:8px 11px!important}
+.settings-card>.card-body{padding:10px 11px!important}
+.settings-card .formGroup{margin-bottom:8px!important}
+.settings-card .buttonRow,
+.settings-card .cardActions{margin-top:8px!important}
+
+@media(max-width:1180px){
+  .adminCardDensityGrid,
+  .settings-grid,
+  .serverGrid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .adminCardDensityGrid>*,
+  .settings-grid>*,
+  .serverGrid>*,
+  .adminCardDensity--3,
+  .adminCardDensity--2,
+  [data-card-density="3"],
+  [data-card-density="2"]{grid-column:span 1!important}
+  .adminCardDensity--1,
+  [data-card-density="1"]{grid-column:1/-1!important}
+  .settings-grid>:has(.dataTable,.tableWrap,.booleanMatrix,.capabilityLibraryGrid){grid-column:1/-1!important}
+  .notificationIdentityGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
+@media(max-width:720px){
+  .adminCardDensityGrid,
+  .settings-grid,
+  .serverGrid,
+  .stremioPlanGrid,
+  .notificationIdentityGrid{grid-template-columns:1fr!important}
+  .adminCardDensityGrid>*,
+  .settings-grid>*,
+  .serverGrid>*,
+  .adminCardDensity--1,
+  .adminCardDensity--2,
+  .adminCardDensity--3,
+  [data-card-density]{grid-column:1/-1!important}
+}
